@@ -17,6 +17,19 @@ export async function POST(req: Request) {
       return new NextResponse('Name is required', { status: 400 });
     }
 
+    const existingStore = await db.store.findFirst({
+      where: {
+        name,
+        userId,
+      },
+    });
+
+    if (existingStore) {
+      return new NextResponse(`Store named "${name}" already exists`, {
+        status: 400,
+      });
+    }
+
     const store = await db.store.create({
       data: {
         name,

@@ -36,11 +36,7 @@ export const StoreModal = () => {
     },
   });
 
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = form;
+  const { control, handleSubmit } = form;
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     console.log(values);
@@ -48,12 +44,25 @@ export const StoreModal = () => {
     try {
       setLoading(true);
 
-      const response = await axios.post('/api/stores', values);
-      console.log(response.data);
-    } catch (error) {
+      await axios.post('/api/stores', {
+        name: values.name.trim(),
+      });
+
+      toast({
+        variant: 'success',
+        description: 'Store created successfully',
+      });
+    } catch (error: any) {
       console.log('[STORE_MODAL_SUBMIT]', error);
+
+      const errorMessage =
+        error.response.status === 500
+          ? 'Something went wrong'
+          : error.response.data;
+
       toast({
         variant: 'destructive',
+        description: errorMessage,
       });
     } finally {
       setLoading(false);
@@ -97,19 +106,6 @@ export const StoreModal = () => {
                   onClick={() => storeModal.close}
                 >
                   Cancel
-                </Button>
-                <Button
-                  type="button"
-                  disabled={loading}
-                  variant="outline"
-                  onClick={() => {
-                    toast({
-                      title: 'Test Toast',
-                      description: 'This is a test toast',
-                    });
-                  }}
-                >
-                  Test Toast
                 </Button>
                 <Button type="submit" disabled={loading}>
                   Continue
