@@ -44,14 +44,11 @@ export const StoreModal = () => {
     try {
       setLoading(true);
 
-      await axios.post('/api/stores', {
+      const response = await axios.post('/api/stores', {
         name: values.name.trim(),
       });
 
-      toast({
-        variant: 'success',
-        description: 'Store created successfully',
-      });
+      window.location.assign(`/${response.data.id}`);
     } catch (error: any) {
       console.log('[STORE_MODAL_SUBMIT]', error);
 
@@ -88,9 +85,10 @@ export const StoreModal = () => {
                     <FormLabel>Name</FormLabel>
                     <FormControl>
                       <Input
-                        disabled={loading}
-                        placeholder="E-Commerce"
                         {...field}
+                        placeholder="E-Commerce"
+                        disabled={loading}
+                        autoComplete="off"
                       />
                     </FormControl>
                     <FormMessage />
@@ -103,7 +101,7 @@ export const StoreModal = () => {
                   type="button"
                   disabled={loading}
                   variant="outline"
-                  onClick={() => storeModal.close}
+                  onClick={() => storeModal.close()}
                 >
                   Cancel
                 </Button>
