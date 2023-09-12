@@ -24,7 +24,7 @@ const ApiList = ({
   return (
     <>
       <ApiAlert
-        title={`Fetch all ${entitySingularName}s`}
+        title={`Fetch all ${entityName}`}
         method="GET"
         variant="public"
         url={`${baseUrl}/${entityName}`}

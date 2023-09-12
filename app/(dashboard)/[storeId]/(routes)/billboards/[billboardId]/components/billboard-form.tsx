@@ -72,6 +72,16 @@ const BillboardForm = ({ initialData }: BillboardFormProps) => {
       values.label = values.label.trim();
 
       if (initialData) {
+        if (
+          values.label === initialData.label &&
+          values.imageUrl === initialData.imageUrl
+        ) {
+          return toast({
+            variant: 'default',
+            description: 'No changes made',
+          });
+        }
+
         await axios.patch(
           `/api/${params.storeId}/billboards/${params.billboardId}`,
           values
