@@ -41,8 +41,11 @@ const ApiAlert = ({
     <Alert>
       <Server className="h-4 w-4 mt-1" />
       <AlertTitle className="flex items-center gap-x-2">
-        <p className="uppercase">{title}</p>
-        <Badge variant="secondary" className="rounded-sm text-sm">
+        <p className="uppercase font-medium opacity-70">{title}</p>
+        <Badge
+          variant="secondary"
+          className="rounded-sm text-sm bg-slate-200 hover:bg-slate-200"
+        >
           {method}
         </Badge>
         <Badge variant={variantMap[variant]}>{textMap[variant]}</Badge>

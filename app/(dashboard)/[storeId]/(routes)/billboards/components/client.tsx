@@ -36,11 +36,15 @@ const BillboardClient = ({ data }: BillboardClientProps) => {
 
       <DataTable columns={columns} data={data} searchKey="label" />
 
-      <Heading title="API" description="API calls for Billboards" />
+      <Heading title="API" description="APIs calls for Billboards" />
 
       <Separator />
 
-      <ApiList entityName="billboards" entityIdName="billboardId" />
+      <ApiList
+        entityName="billboards"
+        entitySingularName="billboard"
+        entityIdName="billboardId"
+      />
     </>
   );
 };
