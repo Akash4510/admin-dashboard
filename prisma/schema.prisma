@@ -16,6 +16,7 @@ model Store {
   userId      String
 
   billboards  Billboard[]
+  categories  Category[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -23,12 +24,29 @@ model Store {
 
 model Billboard {
   id          String @id @default(auto()) @map("_id") @db.ObjectId
-  storeId     String @db.ObjectId
   label       String
   imageUrl    String
+  
+  storeId     String @db.ObjectId
+
+  categories  Category[]
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+
+  storeId     String @db.ObjectId
+  billboardId String @db.ObjectId
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  billboard   Billboard  @relation(fields: [billboardId], references: [id], onDelete: Cascade)
 }
