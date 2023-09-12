@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 
 import { db } from '@/lib/db';
-import BillboardClient from './components/client';
+import BillboardsClient from './components/client';
 import { BillboardColumn } from './components/columns';
 
 const BillboardsPage = async ({ params }: { params: { storeId: string } }) => {
@@ -24,7 +24,7 @@ const BillboardsPage = async ({ params }: { params: { storeId: string } }) => {
 
   return (
     <>
-      <BillboardClient data={formattedBillboards} />
+      <BillboardsClient data={formattedBillboards} />
     </>
   );
 };

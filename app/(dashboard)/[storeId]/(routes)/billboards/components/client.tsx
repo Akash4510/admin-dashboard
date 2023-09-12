@@ -10,11 +10,11 @@ import { Separator } from '@/components/ui/separator';
 import { DataTable } from '@/components/ui/data-table';
 import ApiList from '@/components/ui/api-list';
 
-interface BillboardClientProps {
+interface BillboardsClientProps {
   data: BillboardColumn[];
 }
 
-const BillboardClient = ({ data }: BillboardClientProps) => {
+const BillboardsClient = ({ data }: BillboardsClientProps) => {
   const router = useRouter();
   const params = useParams();
 
@@ -49,4 +49,4 @@ const BillboardClient = ({ data }: BillboardClientProps) => {
   );
 };
 
-export default BillboardClient;
+export default BillboardsClient;

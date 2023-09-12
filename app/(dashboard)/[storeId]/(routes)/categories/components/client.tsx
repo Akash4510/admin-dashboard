@@ -10,11 +10,11 @@ import { Separator } from '@/components/ui/separator';
 import { DataTable } from '@/components/ui/data-table';
 import ApiList from '@/components/ui/api-list';
 
-interface CategoryClientProps {
+interface CategoriesClientProps {
   data: CategoryColumn[];
 }
 
-const CategoryClient = ({ data }: CategoryClientProps) => {
+const CategoriesClient = ({ data }: CategoriesClientProps) => {
   const router = useRouter();
   const params = useParams();
 
@@ -49,4 +49,4 @@ const CategoryClient = ({ data }: CategoryClientProps) => {
   );
 };
 
-export default CategoryClient;
+export default CategoriesClient;

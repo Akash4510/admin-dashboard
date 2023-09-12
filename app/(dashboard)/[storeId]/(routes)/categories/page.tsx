@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 
 import { db } from '@/lib/db';
-import CategoryClient from './components/client';
+import CategoriesClient from './components/client';
 import { CategoryColumn } from './components/columns';
 
 const CategoriesPage = async ({ params }: { params: { storeId: string } }) => {
@@ -26,7 +26,7 @@ const CategoriesPage = async ({ params }: { params: { storeId: string } }) => {
 
   return (
     <>
-      <CategoryClient data={formattedCategories} />
+      <CategoriesClient data={formattedCategories} />
     </>
   );
 };
