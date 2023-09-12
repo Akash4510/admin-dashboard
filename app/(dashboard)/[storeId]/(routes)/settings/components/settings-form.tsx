@@ -21,8 +21,10 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from '@/hooks/use-toast';
 import { AlertModal } from '@/components/modals/alert-modal';
+import ApiAlert from '@/components/ui/api-alert';
+import { useOrigin } from '@/hooks/use-origin';
 
 interface SettingsFormProps {
   initialData: Store;
@@ -37,10 +39,10 @@ type SettingsFormValues = z.infer<typeof formSchema>;
 const SettingsForm = ({ initialData }: SettingsFormProps) => {
   const params = useParams();
   const router = useRouter();
+  const origin = useOrigin();
 
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(formSchema),
@@ -67,10 +69,11 @@ const SettingsForm = ({ initialData }: SettingsFormProps) => {
     } catch (error: any) {
       console.log('[STORE_MODAL_SUBMIT]', error);
 
-      const errorMessage =
-        error.response.status === 500
+      const errorMessage = error.response.status
+        ? error.response.status === 500
           ? 'Something went wrong'
-          : error.response.data;
+          : error.response.data
+        : 'Something went wrong';
 
       toast({
         variant: 'destructive',
@@ -97,10 +100,11 @@ const SettingsForm = ({ initialData }: SettingsFormProps) => {
     } catch (error: any) {
       console.log('[STORE_MODAL_DELETE]', error);
 
-      const errorMessage =
-        error.response.status === 500
+      const errorMessage = error.response.status
+        ? error.response.status === 500
           ? 'Make sure you removed all products and categories before deleting the store'
-          : error.response.data;
+          : error.response.data
+        : 'Something went wrong';
 
       toast({
         variant: 'destructive',
@@ -159,6 +163,13 @@ const SettingsForm = ({ initialData }: SettingsFormProps) => {
           </Button>
         </form>
       </Form>
+      <Separator />
+
+      <ApiAlert
+        title="NEXT_PUBLIC_API_URL"
+        description={`${origin}/api/${params.storeId}`}
+        variant="public"
+      />
     </>
   );
 };
