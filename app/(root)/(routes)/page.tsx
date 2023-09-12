@@ -13,7 +13,7 @@ const SetupPage = () => {
     }
   }, [isOpen, open]);
 
-  return <div className="p-4">Root Page</div>;
+  return null;
 };
 
 export default SetupPage;
