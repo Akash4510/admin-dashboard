@@ -19,6 +19,7 @@ model Store {
   categories  Category[]
   sizes       Size[]
   colors      Color[]
+  products    Product[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -30,27 +31,28 @@ model Billboard {
   imageUrl    String
   
   storeId     String @db.ObjectId
-
   categories  Category[]
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  store       Store  @relation(fields: [storeId], references: [id])
 }
 
 model Category {
   id          String @id @default(auto()) @map("_id") @db.ObjectId
   name        String
-
+  
   storeId     String @db.ObjectId
   billboardId String @db.ObjectId
+
+  products    Product[]
   
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  billboard   Billboard  @relation(fields: [billboardId], references: [id], onDelete: Cascade)
+  store       Store  @relation(fields: [storeId], references: [id])
+  billboard   Billboard  @relation(fields: [billboardId], references: [id])
 }
 
 model Size {
@@ -59,11 +61,12 @@ model Size {
   value       String
 
   storeId     String @db.ObjectId
+  products    Product[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  store       Store  @relation(fields: [storeId], references: [id])
 }
 
 model Color {
@@ -72,9 +75,45 @@ model Color {
   value       String
 
   storeId     String @db.ObjectId
+  products    Product[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  store       Store  @relation(fields: [storeId], references: [id])
+}
+
+model Product {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  price       Float
+  images      Image[]
+
+  isFeatured  Boolean @default(false)
+  isArchived  Boolean @default(false)
+
+  storeId     String @db.ObjectId
+  categoryId  String @db.ObjectId
+  sizeId      String @db.ObjectId
+  colorId     String @db.ObjectId
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  store       Store  @relation(fields: [storeId], references: [id])
+  category    Category  @relation(fields: [categoryId], references: [id])
+  size        Size  @relation(fields: [sizeId], references: [id])
+  color       Color  @relation(fields: [colorId], references: [id])
+}
+
+model Image {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  url         String
+
+  productId   String @db.ObjectId
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
