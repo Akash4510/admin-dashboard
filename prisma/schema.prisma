@@ -17,6 +17,7 @@ model Store {
 
   billboards  Billboard[]
   categories  Category[]
+  sizes       Size[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -49,4 +50,17 @@ model Category {
 
   store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
   billboard   Billboard  @relation(fields: [billboardId], references: [id], onDelete: Cascade)
+}
+
+model Size {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  value       String
+
+  storeId     String @db.ObjectId
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  store       Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
 }
