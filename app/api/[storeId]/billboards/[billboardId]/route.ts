@@ -39,7 +39,7 @@ export async function PATCH(
     }
 
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     if (!params.billboardId) {
@@ -97,7 +97,7 @@ export async function DELETE(
     }
 
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     if (!params.billboardId) {

@@ -17,7 +17,7 @@ export async function POST(
     }
 
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     if (!name) {
@@ -86,7 +86,7 @@ export async function GET(
 ) {
   try {
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     const categories = await db.category.findMany({

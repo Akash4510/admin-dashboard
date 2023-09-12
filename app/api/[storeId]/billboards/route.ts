@@ -17,7 +17,7 @@ export async function POST(
     }
 
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     if (!label) {
@@ -75,7 +75,7 @@ export async function GET(
 ) {
   try {
     if (!params.storeId) {
-      return new NextResponse('Sotre ID is required', { status: 400 });
+      return new NextResponse('Store ID is required', { status: 400 });
     }
 
     // Get all the billboards on that store
