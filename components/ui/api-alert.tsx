@@ -41,7 +41,7 @@ const ApiAlert = ({
     <Alert>
       <Server className="h-4 w-4 mt-1" />
       <AlertTitle className="flex items-center gap-x-2">
-        <p className="uppercase font-medium opacity-70">{title}</p>
+        <p className="uppercase text-[0.9rem] text-zinc-500">{title}</p>
         <Badge
           variant="secondary"
           className="rounded-sm text-sm bg-slate-200 hover:bg-slate-200"
