@@ -8,7 +8,8 @@ import { toast } from '@/hooks/use-toast';
 
 interface ApiAlertProps {
   title: string;
-  description: string;
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  url: string;
   variant: 'public' | 'admin';
 }
 
@@ -24,11 +25,12 @@ const variantMap: Record<ApiAlertProps['variant'], BadgeProps['variant']> = {
 
 const ApiAlert = ({
   title,
-  description,
+  method,
+  url,
   variant = 'public',
 }: ApiAlertProps) => {
   const onCopy = () => {
-    navigator.clipboard.writeText(description);
+    navigator.clipboard.writeText(url);
     toast({
       variant: 'success',
       description: 'API route copied to the clipboard',
@@ -37,14 +39,17 @@ const ApiAlert = ({
 
   return (
     <Alert>
-      <Server className="h-4 w-4" />
+      <Server className="h-4 w-4 mt-1" />
       <AlertTitle className="flex items-center gap-x-2">
-        {title}
+        <p className="uppercase">{title}</p>
+        <Badge variant="secondary" className="rounded-sm text-sm">
+          {method}
+        </Badge>
         <Badge variant={variantMap[variant]}>{textMap[variant]}</Badge>
       </AlertTitle>
       <AlertDescription className="mt-2 flex items-center justify-between">
         <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
-          {description}
+          {url}
         </code>
         <Button variant="outline" size="icon" onClick={() => onCopy()}>
           <Copy className="h-4 w-4" />

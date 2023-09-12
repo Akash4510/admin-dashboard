@@ -167,7 +167,8 @@ const SettingsForm = ({ initialData }: SettingsFormProps) => {
 
       <ApiAlert
         title="NEXT_PUBLIC_API_URL"
-        description={`${origin}/api/${params.storeId}`}
+        method="GET"
+        url={`${origin}/api/${params.storeId}`}
         variant="public"
       />
     </>
