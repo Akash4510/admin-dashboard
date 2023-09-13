@@ -48,7 +48,7 @@ interface ProductFormProps {
 
 const formSchema = z.object({
   name: z.string().min(1, 'Name is required'),
-  description: z.string().min(1, 'Name is required'),
+  description: z.string().min(1, 'Description is required'),
   images: z.object({ url: z.string() }).array(),
   price: z.coerce.number().min(1, 'Price is required'),
   categoryId: z.string().min(1, 'Category is required'),
