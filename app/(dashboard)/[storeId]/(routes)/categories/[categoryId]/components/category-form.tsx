@@ -186,9 +186,9 @@ const CategoryForm = ({ initialData, billboards }: CategoryFormProps) => {
                   <FormLabel>Name</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Category name"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />

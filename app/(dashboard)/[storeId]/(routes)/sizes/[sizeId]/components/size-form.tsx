@@ -174,9 +174,9 @@ const SizeForm = ({ initialData }: SizeFormProps) => {
                   <FormLabel>Name</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Size name"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
@@ -192,9 +192,9 @@ const SizeForm = ({ initialData }: SizeFormProps) => {
                   <FormLabel>Value</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Size value"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />

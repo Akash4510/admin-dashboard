@@ -147,9 +147,9 @@ const SettingsForm = ({ initialData }: SettingsFormProps) => {
                   <FormLabel>Name</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Store name"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />

@@ -180,9 +180,9 @@ const ColorForm = ({ initialData }: ColorFormProps) => {
                   <FormLabel>Name</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Color name"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
@@ -199,9 +199,9 @@ const ColorForm = ({ initialData }: ColorFormProps) => {
                   <FormControl>
                     <div className="flex items-center gap-4">
                       <Input
+                        {...field}
                         disabled={loading}
                         placeholder="Color value"
-                        {...field}
                       />
 
                       <div

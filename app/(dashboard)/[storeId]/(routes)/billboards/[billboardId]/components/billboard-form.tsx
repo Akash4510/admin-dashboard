@@ -198,9 +198,9 @@ const BillboardForm = ({ initialData }: BillboardFormProps) => {
                   <FormLabel>Label</FormLabel>
                   <FormControl>
                     <Input
+                      {...field}
                       disabled={loading}
                       placeholder="Billboard label"
-                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
