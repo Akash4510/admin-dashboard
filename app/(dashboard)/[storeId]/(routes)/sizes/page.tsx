@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 
 import { db } from '@/lib/db';
-import SizeClient from './components/client';
+import SizesClinet from './components/client';
 import { SizeColumn } from './components/columns';
 
 const SizesPage = async ({ params }: { params: { storeId: string } }) => {
@@ -23,7 +23,7 @@ const SizesPage = async ({ params }: { params: { storeId: string } }) => {
 
   return (
     <>
-      <SizeClient data={formattedSizes} />
+      <SizesClinet data={formattedSizes} />
     </>
   );
 };

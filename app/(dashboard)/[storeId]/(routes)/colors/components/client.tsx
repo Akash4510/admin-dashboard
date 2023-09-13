@@ -10,11 +10,11 @@ import { Separator } from '@/components/ui/separator';
 import { DataTable } from '@/components/ui/data-table';
 import ApiList from '@/components/ui/api-list';
 
-interface ColorClientProps {
+interface ColorsClinetProps {
   data: ColorColumn[];
 }
 
-const ColorClient = ({ data }: ColorClientProps) => {
+const ColorsClinet = ({ data }: ColorsClinetProps) => {
   const router = useRouter();
   const params = useParams();
 
@@ -47,4 +47,4 @@ const ColorClient = ({ data }: ColorClientProps) => {
   );
 };
 
-export default ColorClient;
+export default ColorsClinet;

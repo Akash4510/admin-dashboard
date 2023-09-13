@@ -10,11 +10,11 @@ import { Separator } from '@/components/ui/separator';
 import { DataTable } from '@/components/ui/data-table';
 import ApiList from '@/components/ui/api-list';
 
-interface SizeClientProps {
+interface SizesClinetProps {
   data: SizeColumn[];
 }
 
-const SizeClient = ({ data }: SizeClientProps) => {
+const SizesClinet = ({ data }: SizesClinetProps) => {
   const router = useRouter();
   const params = useParams();
 
@@ -47,4 +47,4 @@ const SizeClient = ({ data }: SizeClientProps) => {
   );
 };
 
-export default SizeClient;
+export default SizesClinet;

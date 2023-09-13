@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 
 import { db } from '@/lib/db';
-import ColorClient from './components/client';
+import ColorsClinet from './components/client';
 import { ColorColumn } from './components/columns';
 
 const ColorsPage = async ({ params }: { params: { storeId: string } }) => {
@@ -23,7 +23,7 @@ const ColorsPage = async ({ params }: { params: { storeId: string } }) => {
 
   return (
     <>
-      <ColorClient data={formattedColors} />
+      <ColorsClinet data={formattedColors} />
     </>
   );
 };
