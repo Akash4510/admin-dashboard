@@ -40,7 +40,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
     cell: ({ row }) => (
       <div className="flex items-center gap-x-2">
         <div
-          className="h-6 w-6 rounded-full border"
+          className="h-6 w-6 min-h-[1.5rem] min-w-[1.5rem] rounded-full border"
           style={{ backgroundColor: row.original.color.value }}
         />
         {row.original.color.name}
