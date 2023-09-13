@@ -72,14 +72,14 @@ const ProductForm = ({
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const title = initialData ? 'Edit product' : 'Create a new product';
+  const title = initialData ? 'Edit product' : 'Add a new product';
   const description = initialData
     ? 'Edit product details'
-    : 'Add a new billboard';
+    : 'Add a new product to your store';
   const toastMessage = initialData
     ? 'Product updated successfully'
     : 'Product created successfully';
-  const action = initialData ? 'Save changes' : 'Create product';
+  const action = initialData ? 'Save changes' : 'Add product';
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),

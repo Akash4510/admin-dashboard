@@ -48,12 +48,14 @@ const ColorForm = ({ initialData }: ColorFormProps) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const title = initialData ? 'Edit color' : 'Create a new color';
-  const description = initialData ? 'Edit color details' : 'Add a new color';
+  const title = initialData ? 'Edit color' : 'Add a new color';
+  const description = initialData
+    ? 'Edit color details'
+    : 'Add a new color for your products';
   const toastMessage = initialData
     ? 'Color updated successfully'
     : 'Color created successfully';
-  const action = initialData ? 'Save changes' : 'Create color';
+  const action = initialData ? 'Save changes' : 'Add color';
 
   const form = useForm<ColorFormValues>({
     resolver: zodResolver(formSchema),

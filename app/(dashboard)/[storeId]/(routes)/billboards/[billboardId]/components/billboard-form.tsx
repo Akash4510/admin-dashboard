@@ -43,7 +43,7 @@ const BillboardForm = ({ initialData }: BillboardFormProps) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const title = initialData ? 'Edit billboard' : 'Create billboard';
+  const title = initialData ? 'Edit billboard' : 'Create a new billboard';
   const description = initialData
     ? 'Edit billboard details'
     : 'Add a new billboard';

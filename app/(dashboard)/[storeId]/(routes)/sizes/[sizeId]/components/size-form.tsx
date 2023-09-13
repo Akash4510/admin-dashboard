@@ -43,7 +43,9 @@ const SizeForm = ({ initialData }: SizeFormProps) => {
   const [loading, setLoading] = useState(false);
 
   const title = initialData ? 'Edit size' : 'Create a new size';
-  const description = initialData ? 'Edit size details' : 'Add a new size';
+  const description = initialData
+    ? 'Edit size details'
+    : 'Add a new size for your products';
   const toastMessage = initialData
     ? 'Size updated successfully'
     : 'Size created successfully';

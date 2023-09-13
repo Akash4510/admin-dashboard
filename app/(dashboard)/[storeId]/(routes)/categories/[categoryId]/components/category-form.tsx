@@ -50,7 +50,7 @@ const CategoryForm = ({ initialData, billboards }: CategoryFormProps) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const title = initialData ? 'Edit category' : 'Create category';
+  const title = initialData ? 'Edit category' : 'Create a new category';
   const description = initialData
     ? 'Edit category details'
     : 'Add a new category';
