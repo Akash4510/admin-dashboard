@@ -20,6 +20,7 @@ model Store {
   sizes       Size[]
   colors      Color[]
   products    Product[]
+  orders      Order[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -89,6 +90,7 @@ model Product {
   description String
   price       Float
   images      Image[]
+  orderItems  OrderItem[]
 
   isFeatured  Boolean @default(false)
   isArchived  Boolean @default(false)
@@ -117,4 +119,32 @@ model Image {
   updatedAt   DateTime @updatedAt
 
   product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  phone       String @default("")
+  address     String @default("")
+  isPaid      Boolean @default(false)
+
+  storeId     String @db.ObjectId
+  orderItems  OrderItem[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  store       Store  @relation(fields: [storeId], references: [id])
+}
+
+model OrderItem {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+
+  orderId     String @db.ObjectId
+  productId   String @db.ObjectId
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  order       Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product  @relation(fields: [productId], references: [id])
 }
