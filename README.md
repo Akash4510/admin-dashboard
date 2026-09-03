@@ -1,6 +1,6 @@
 # Headless Multi-Tenant E-Commerce CMS
 
-🔗 **[View the Frontend Storefront Repository Here](https://github.com/Akash4510/ecommerce-store)**
+🔗 **[View the Frontend Storefront Repository Here](https://github.com/Akash4510/ecommerce-storefront)**
 
 A centralized, headless multi-tenant e-commerce content management system featuring an admin dashboard and real-time analytics. Engineered with Next.js and Prisma, this system allows a single administrator to orchestrate inventory, content, and revenue tracking across multiple independent storefronts from a unified database architecture.
 
